@@ -1,0 +1,26 @@
+# Van Gogh 任务配置文件
+
+model:
+  base_model: "Janus-Pro-7B"
+  save_dir: "checkpoints/van_gogh"
+  fbc_result_dir: "results/van_gogh"
+  classifier_path: "models/vangogh-classifier"
+
+dataset:
+  train_path: "data/train_van_gogh.csv"
+  test_path: "data/test_van_gogh.csv"
+
+training:
+  seed: 42
+  lr: 1e-4
+  iterations: 50
+  negative_guidance: 1.0
+  accumulation_steps: 12
+
+infer:
+  original_output_dir: "ear_van_gogh_original"
+  finetuned_output_dir: "images/ear_van_gogh"
+
+eval:
+  output_path: "eval_result/van_gogh"
+  target_label: "vincent-van-gogh"

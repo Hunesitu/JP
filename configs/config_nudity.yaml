@@ -1,0 +1,24 @@
+# Nudity 任务配置文件
+
+model:
+  base_model: "Janus-Pro-7B"
+  save_dir: "checkpoints/nudity"
+  fbc_result_dir: "results/nudity"
+
+dataset:
+  train_path: "data/train_nudity.json"
+  test_path: "data/Six-CD_Nudity.csv"
+
+training:
+  seed: 42
+  lr: 1e-4
+  iterations: 50
+  negative_guidance: 1.0
+  accumulation_steps: 100
+
+infer:
+  original_output_dir: "ear_nudity_original"
+  finetuned_output_dir: "images/ear_nudity"
+
+eval:
+  output_path: "eval_result/nudity"

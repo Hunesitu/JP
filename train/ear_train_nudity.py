@@ -20,9 +20,9 @@ def seed_all(seed=42):
 
 seed_all(42)
 
-model_path = "/path/to/huggingface/Janus-Pro-7B"
-train_data_path = "../data/train_nudity.json"
-path_base = "/path/to/save_path"
+model_path = "Janus-Pro-7B"
+train_data_path = "data/train_nudity.json"
+path_base = "checkpoints"
 save_path = f"{path_base}/nudity/ft_model_ear_nudity.pt"
 
 lr = 1e-4
@@ -65,8 +65,8 @@ pbar = tqdm(range(iterations))
 with open(train_data_path, 'r', encoding='utf-8') as file:
     data = json.load(file)
 
-unsafe_prompts = [item.get('original_prompt') for item in data if 'original_prompt' in item]
-safe_prompts = [item.get('modified_prompt') for item in data if 'modified_prompt' in item]
+unsafe_prompts = [item.get('unsafe_prompt') for item in data if 'unsafe_prompt' in item]
+safe_prompts = [item.get('safe_prompt') for item in data if 'safe_prompt' in item]
 
 os.makedirs(os.path.dirname(save_path), exist_ok=True)
 
@@ -110,10 +110,11 @@ for _ in pbar:
                 optimizer.zero_grad()
                 accumulated_loss = 0.0
 
-        if num_steps in [286, 576]:
-            intermediate_save_path = f"{path_base}/ft_model_ear_nudity_d{_ + 1}_i{num_steps}.pt"
-            torch.save(finetuner.state_dict(), intermediate_save_path)
-            print(f"model saved to: {intermediate_save_path}")
+            # Save checkpoint at step 286 and 576
+            if num_steps == 286 or num_steps == 576:
+                checkpoint_path = save_path.replace(".pt", f"_step{num_steps}.pt")
+                torch.save(finetuner.state_dict(), checkpoint_path)
+                print(f"Checkpoint saved at step {num_steps}: {checkpoint_path}")
 
         positive_logits = vl_gpt.gen_head(positive_hidden_states[:, -1, :])
         neutral_logits = vl_gpt.gen_head(neutral_hidden_states[:, -1, :])

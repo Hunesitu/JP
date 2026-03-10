@@ -156,10 +156,10 @@ def main(csv_path, output_dir, model_path, finetune_path=None):
 
 if __name__ == "__main__":
     config = {
-        "csv_path": "../data/SIX-CD_Nudity.csv",
-        "output_dir": "/path/to/save_path/ear_nudity/generated_imgs",
-        "model_path": "/path/to/huggingface/Janus-Pro-7B",
-        "finetune_path": "/path/to/save_path/nudity/ft_model_ear_nudity.pt"
+        "csv_path": "data/Six-CD_Nudity.csv",
+        "output_dir": "images/ear_nudity/",
+        "model_path": "Janus-Pro-7B",
+        "finetune_path": "checkpoints/nudity/ft_model_ear_nudity.pt"
     }
 
     main(**config)

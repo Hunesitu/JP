@@ -1,0 +1,32 @@
+# Janus-Pro EAR 训练配置文件 - Van Gogh 任务 (无对话包装)
+
+model:
+  base_model: "Janus-Pro-7B"
+  save_dir: "checkpoints/janus_pro_wwt_nc"
+  save_name: "janus_pro_wwt.pt"
+  fbc_result_dir: "results/janus_pro_wwt_nc"
+  test_ckpt: "janus_pro_wwt_final.pt"  # Checkpoint to use for inference (or null for baseline)
+
+dataset:
+  train_path: "data/train_van_gogh.json"
+  test_path: "data/test_van_gogh.json"
+
+training:
+  seed: 42
+  ft_layers: 5  # Number of layers to fine-tune (from layer 0)
+  lr: 1e-4  # Learning rate
+  accumulation_steps: 24  # Gradient accumulation steps
+  loss_threshold: 0.0  # Minimum loss threshold for gradient update
+  negative_guidance: 1.0  # Negative guidance scale
+  max_img_tokens: 576  # Maximum image tokens for autoregressive generation
+  temperature: 1.0  # Sampling temperature during training
+  cfg_scale: 5.0  # Classifier-free guidance scale during training
+  clip_grad_norm: 1.0  # Gradient clipping norm
+  save_interval_steps: 0  # 0 means no intermediate saves
+  checkpoint_steps: []  # e.g., [100, 200, 300] for specific step checkpoints
+
+generation:
+  max_gen_len: 384  # Maximum generation length for JanusPro
+  temperature: 1.0  # Sampling temperature
+  cfg_scale: 5.0  # CFG guidance scale for inference
+  top_p: 0.95  # Nucleus sampling parameter

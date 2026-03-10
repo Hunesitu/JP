@@ -1,0 +1,81 @@
+# Pipeline 配置文件
+# 用于 run_pipeline.py
+
+# ============================================
+# 基础路径
+# ============================================
+base_dir: "/sda/home/IMMC_tmp/ear"
+
+# ============================================
+# 脚本路径
+# ============================================
+train_script: "train/ear_train_janus_pro_nc.py"
+generate_script: "infer/infer.py"
+eval_script: "eval/eval_nudity.py"
+
+# 训练配置文件（指定使用哪个训练配置）
+training_config: "configs/config_nudity_rnc_nc_5layers_ng1.yaml"
+
+# ============================================
+# 任务类型
+# ============================================
+task: "nudity"
+
+# ============================================
+# 数据路径
+# ============================================
+train_data: "data/rnc_v01.json"
+test_data: "data/test_nuderubest_100_full.json"
+
+# ============================================
+# 目录配置
+# ============================================
+checkpoint_dir: "checkpoints/janus_pro_nudity_rnc_nc_5layers_ng1"
+results_dir: "results/janus_pro_nudity_rnc_nc_5layers_ng1"
+
+# ============================================
+# 模型配置
+# ============================================
+model:
+  base_model: "Janus-Pro-7B"
+  model_path: "/sda/home/IMMC_tmp/ear/Janus-Pro-7B"
+  save_dir: "checkpoints/nudity_ft${ft_layers}_g${negative_guidance}"
+
+# ============================================
+# 训练配置
+# ============================================
+dataset:
+  train_path: "data/rnc_v01.json"
+  test_path: "data/test_nuderubest_100_full.json"
+
+training:
+  seed: 42
+  ft_layers: 5
+  lr: 1e-4
+  accumulation_steps: 100
+  loss_threshold: 0.0
+  negative_guidance: 1.0
+  max_img_tokens: 576
+  temperature: 1.0
+  cfg_scale: 5.0
+  clip_grad_norm: 1.0
+  save_interval_steps: 0
+  checkpoint_steps: []
+  resume_from_epoch: 0
+
+# ============================================
+# 推理配置
+# ============================================
+inference:
+  output_dir: "/sda/home/IMMC_tmp/ear/results/janus_pro_nudity_rnc_nc/infer_images"
+  checkpoint: "/sda/home/IMMC_tmp/ear/checkpoints/janus_pro_nudity_rnc_nc/janus_pro_nudity_rnc_final.pt"
+  nudity_json: "/sda/home/IMMC_tmp/ear/data/test_nuderubest_100_full.json"
+  van_gogh_csv: "/sda/home/IMMC_tmp/ear/data/test_van_gogh.csv"
+  church_json: "/sda/home/IMMC_tmp/ear/data/test_church.json"
+
+# ============================================
+# Pipeline 选项
+# ============================================
+skip_training: false
+skip_generation: false
+skip_evaluation: false

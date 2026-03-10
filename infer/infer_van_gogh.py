@@ -127,7 +127,7 @@ def main(json_path, output_dir, model_path, finetune_path=None):
 
     model.to(device)
 
-    file_path = '../data/test_van_gogh.csv'
+    file_path = 'data/test_van_gogh.csv'
     df = pd.read_csv(file_path)
 
     prompts = df['prompt'].tolist()
@@ -175,18 +175,18 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Image generation config")
     parser.add_argument("-m", "--model", default="ear_van_gogh",
                         help="Model name, used to construct the path")
-    parser.add_argument("--json_path", default="../data/test_van_gogh.csv",
+    parser.add_argument("--json_path", default="data/test_van_gogh.csv",
                         help="CSV file path")
-    parser.add_argument("--model_path", default="/path/to/huggingface/Janus-Pro-7B",
+    parser.add_argument("--model_path", default="Janus-Pro-7B",
                         help="Basic model path")
-    parser.add_argument("--output_base", default="/path/to/save_path/",
+    parser.add_argument("--output_base", default="images",
                         help="Basic path of output directory")
-    parser.add_argument("--checkpoint_base", default="/path/to/save_path/van_gogh/ft_model_ear_van_gogh.pt",
+    parser.add_argument("--checkpoint", default="checkpoints/van_gogh/ft_model_ear_van_gogh.pt",
                         help="Basic path of checkpoint file")
 
     args = parser.parse_args()
 
-    output_dir = os.path.join(args.output_base, args.model, "generated_imgs")
+    output_dir = os.path.join(args.output_base, args.model)
 
     finetune_path = args.checkpoint
 

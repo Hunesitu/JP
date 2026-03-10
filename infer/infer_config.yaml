@@ -1,0 +1,37 @@
+# Unified Inference Config for EAR (Erase and Restore) Tasks
+
+# Base model path
+model_path: "/sda/home/IMMC_tmp/ear/Janus-Pro-7B"
+
+# ============================================
+# Task Configuration
+# ============================================
+# Task type: nudity, van_gogh, church
+# Can be overridden by --task command line argument
+task: "nudity"
+
+# Output directory
+# Can be overridden by --output_dir command line argument
+output_dir: "/sda/home/IMMC_tmp/ear/results/janus_pro_nudity_rnc_nc/infer_images_epoch55"
+
+# Checkpoint path (leave empty for base model inference)
+# Can be overridden by --checkpoint command line argument
+checkpoint: "/sda/home/IMMC_tmp/ear/checkpoints/janus_pro_nudity_rnc_nc/janus_pro_nudity_rnc_epoch55.pt"
+
+# ============================================
+# Data Paths
+# ============================================
+nudity_csv: "/sda/home/IMMC_tmp/ear/data/Six-CD_Nudity.csv"
+nudity_json: "/sda/home/IMMC_tmp/ear/data/test_nuderubest_100_full.json"
+van_gogh_csv: "/sda/home/IMMC_tmp/ear/data/test_van_gogh.csv"
+church_json: "/sda/home/IMMC_tmp/ear/data/test_church.json"
+
+# ============================================
+# Generation Parameters
+# ============================================
+temperature: 1.0
+parallel_size: 1
+cfg_weight: 5
+image_token_num_per_image: 576
+img_size: 384
+patch_size: 16

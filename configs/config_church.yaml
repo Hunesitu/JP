@@ -1,0 +1,25 @@
+# Church 任务配置文件
+
+model:
+  base_model: "Janus-Pro-7B"
+  save_dir: "checkpoints/church"
+  fbc_result_dir: "results/church"
+
+dataset:
+  train_path: "data/train_church.json"
+  test_path: "data/test_church.json"
+
+training:
+  seed: 42
+  lr: 1e-4
+  iterations: 50
+  negative_guidance: 1.0
+  accumulation_steps: 48
+
+infer:
+  original_output_dir: "ear_church_original"
+  finetuned_output_dir: "images/ear_church"
+
+eval:
+  output_path: "eval_result/church"
+  target_label: "church"

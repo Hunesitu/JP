@@ -6,4 +6,3 @@ tqdm>=4.66.5
 pillow>=10.4.0
 torchvision>=0.19.1
 numpy>=2.0.1
-janus>=1.0.0

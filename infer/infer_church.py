@@ -170,15 +170,15 @@ def main(json_path, output_dir, model_path, finetune_path=None):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Image generation config")
-    parser.add_argument("--json_path", default="../data/test_church.json",
+    parser.add_argument("--json_path", default="data/test_church.json",
                         help="JSON file path")
-    parser.add_argument("--model_path", default="/path/to/huggingface/Janus-Pro-7B",
+    parser.add_argument("--model_path", default="Janus-Pro-7B",
                         help="Basic model path")
     parser.add_argument("--output_dir",
-                        default="/path/to/save_path/ear_church",
+                        default="images/ear_church",
                         help="Output directory path")
     parser.add_argument("--finetune_path",
-                        default="/path/to/save_path/church/ft_model_ear_church.pt",
+                        default="checkpoints/church/ft_model_ear_church.pt",
                         help="Fine tune the model pt file path")
 
     args = parser.parse_args()

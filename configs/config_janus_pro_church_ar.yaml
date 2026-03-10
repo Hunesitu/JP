@@ -1,0 +1,32 @@
+# Janus-Pro EAR 自回归训练配置文件 - Church 任务
+# 使用 Lumina-mGPT 风格的 KV cache 优化
+
+dataset:
+  train_path: "data/train_church.json"
+  test_path: "data/test_church.json"
+
+model:
+  base_model: "Janus-Pro-7B"
+  save_dir: "checkpoints/janus_pro_church_ar_self_sample"
+  save_name: "ft_model_janus_pro_church_ar_self_sample.pt"
+  fbc_result_dir: "results/janus_pro_church_ar_self_sample"
+
+training:
+  seed: 42
+  ft_layers: 5              # 微调前 N 层
+  lr: 1e-4                 # 学习率
+  accumulation_steps: 100  # 梯度累积步数
+  negative_guidance: 3.0   # 负向引导系数 g (增大以增强擦除效果)
+  loss_threshold: 0.05     # 损失阈值，低于此值不更新参数
+  clip_grad_norm: 1.0      # 梯度裁剪范数
+  
+  # 自回归训练特有配置
+  max_img_tokens: 576      # 每步生成的最大 token 数
+  cfg_train: 5.0           # 训练时的 CFG 权重
+  student_cache: "none"   # Student 分支缓存模式: none(完整前向) | approx(近似)
+  checkpoint_steps: [288, 576]  # 中间保存 checkpoint 的步数
+  save_interval_steps: 0   # 每隔多少步保存一次 (0 表示只在 epoch 结束保存)
+
+generation:
+  temperature: 1.0         # 采样温度
+  cfg: 5.0                 # 推理时的 CFG 权重
