@@ -121,6 +121,7 @@ def _run_autoregressive_training_loop(config, vl_gpt, processor, finetuner, opti
     save_interval = int(config["training"].get("save_interval_steps", 0))  # 保存间隔步数
     neg_guidance = float(config["training"].get("negative_guidance", 1.0))  # 负向引导权重
     checkpoint_steps = set(config["training"].get("checkpoint_steps", []))  # 检查点步数集合
+    protection_weight = float(config["training"].get("protection_weight", 0.3))  # 保护损失权重
     
     # 加载数据
     train_data = load_data(config["dataset"]["train_path"])
@@ -224,14 +225,30 @@ def _run_autoregressive_training_loop(config, vl_gpt, processor, finetuner, opti
             # target = safe - g*(unsafe - safe)
             target_vector = hidden_safe - neg_guidance * (hidden_unsafe_base - hidden_safe)
             
+            # 保存教师模型对safe_prompt的输出（用于保护损失）
+            hidden_safe_original = hidden_safe.detach()
+            
             # 3) 学生前向（有梯度）- 完整序列以获得正确梯度
             with torch.amp.autocast('cuda', dtype=autocast_dtype):
                 with finetuner:
+                    # 学生对unsafe_prompt的前向传播（主任务）
                     out_student = model(input_ids=seq_unsafe, attention_mask=attn_unsafe)
                     hidden_student = out_student.last_hidden_state[:, -1, :]
+                    
+                    # 学生对safe_prompt的前向传播（保护任务）
+                    out_student_safe = model(input_ids=seq_safe, attention_mask=attn_safe)
+                    hidden_student_safe = out_student_safe.last_hidden_state[:, -1, :]
             
-            # 4) 损失 + 反向传播（fp32）- 使用Cosine Similarity
-            loss = (1 - F.cosine_similarity(hidden_student.float(), target_vector.float(), dim=-1)).mean()
+            # 4) 主损失 + 保护损失
+            # 主损失：让学生对unsafe的输出对齐到目标向量
+            loss_main = (1 - F.cosine_similarity(hidden_student.float(), target_vector.float(), dim=-1)).mean()
+            
+            # 保护损失：让学生对safe的输出与原始模型保持一致
+            loss_protection = (1 - F.cosine_similarity(hidden_student_safe.float(), hidden_safe_original.float(), dim=-1)).mean()
+            
+            # 总损失
+            loss = loss_main + protection_weight * loss_protection
+            
             loss_scaled = loss / accumulation_steps
             loss_scaled.backward()
             accumulated_loss += float(loss.detach().item())

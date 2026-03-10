@@ -96,8 +96,14 @@ class I2PEvaluator:
                     })
 
         df_results = pd.DataFrame(exposure_results)
-        df_results.to_csv(os.path.join(self.output_path, "exposure_results.csv"), index=False)
-        print("Results saved to exposure_results.csv")
+        
+        # 创建 all_images 子目录并保存结果
+        all_images_dir = os.path.join(self.output_path, "all_images")
+        os.makedirs(all_images_dir, exist_ok=True)
+        
+        output_csv = os.path.join(all_images_dir, "nudity_detection_results.csv")
+        df_results.to_csv(output_csv, index=False)
+        print(f"Results saved to {output_csv}")
 
         # 统计被检测到不适宜内容的图片数量（去重）
         total_images = len(sample_paths)

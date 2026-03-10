@@ -18,6 +18,7 @@ training:
   accumulation_steps: 100  # Gradient accumulation steps
   loss_threshold: 0.0  # Minimum loss threshold for gradient update
   negative_guidance: 1.0  # Negative guidance scale
+  protection_weight: 0.3  # Weight for protection loss (preserves safe concept understanding)
   max_img_tokens: 576  # Maximum image tokens for autoregressive generation
   temperature: 1.0  # Sampling temperature during training
   cfg_scale: 5.0  # Classifier-free guidance scale during training
